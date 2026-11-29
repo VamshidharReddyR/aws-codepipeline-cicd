@@ -6,11 +6,22 @@ phases:
     commands:
       - echo Installing dependencies
 
+  pre_build:
+    commands:
+      - echo Running validation checks
+      - echo Preparing build environment
+
   build:
     commands:
       - echo Build started
       - echo Packaging application artifacts
 
+  post_build:
+    commands:
+      - echo Build completed successfully
+
 artifacts:
   files:
     - '**/*'
+
+  discard-paths: no
